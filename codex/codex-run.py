@@ -90,7 +90,7 @@ with open('collapse_project.txt', 'r') as file:
     collapse = current_string
 
 if collapse == False:
-    click(split_xy(lines.get(7), 'x'), split_xy(lines.get(7), 'y'))
+    Click(split_xy(lines.get(7), 'x'), split_xy(lines.get(7), 'y'))
     type_text('echo "True" > collapse_project.txt')
     press_key(ENTER)
     # collapse projects if any created
