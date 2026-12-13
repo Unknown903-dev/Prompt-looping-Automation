@@ -13,13 +13,22 @@ https://claude.com/download
 
    - the terminals must be split terminals, meaning i should be able to see all 3 terminals at the same time.
    - you can do this by opening a terminal and you should see a icon that looks like a book or a square with a line in the middle.
-   - with left terminal the automated script will soon run [`python3 -m claude.continue-claude`](../claude/continue-claude.py), so do nothing there make sure you are in Prompt-Automation directory.
+   - with left terminal the automated script will soon run 
+   ```sh
+   cd ~/Prompt-Automation
+   python3 -m claude.continue-claude
+   ```
+   , so do nothing there make sure you are in Prompt-Automation directory.
    - the middle terminal do nothing, commands will be executed there just make sure you are in Prompt-Automation directory.
    - the right terminal, run claude you do this by first going to your project directory not prompt-automation then you type `claude`, if theres an update either skip it or update it.
 
 4. we need to copy [settings.json](../claude/settings.json) and move it to correct directory
 
-   - do this by running [`python3 -m claude.settings`](../claude/settings.py)
+   - do this by running 
+   ```sh
+   cd ~/Prompt-Automation
+   python3 -m claude.settings
+   ```
    - you must head over to [claude/settings.json](../claude/settings.json) and replace YOUR-NAME with your correct directory name
    -  you shouldnt have to approve anything you can type `/hooks` in claude cli to check
 

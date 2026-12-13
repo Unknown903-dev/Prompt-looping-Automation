@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd /Users/YOUR_NAME/Prompt-Automation && python3 -m codex.codex-run",
+            "command": "cd ~/Prompt-Automation && python3 -m codex.codex-run",
             "timeout": 3000
           }
         ]
