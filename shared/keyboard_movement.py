@@ -1,6 +1,7 @@
 import ctypes
 import ctypes.util
 import time
+from config import *
 
 # macOS CoreGraphics API
 cg = ctypes.cdll.LoadLibrary(ctypes.util.find_library("ApplicationServices"))
@@ -148,4 +149,9 @@ def scroll_down(times=50, pixels=-200, delay=0.02):
         cg.CGEventPost(kCGHIDEventTap, event)
         cg.CFRelease(event)
         time.sleep(delay)
-    
+
+# put locations in a file
+def save_coordinates():
+    x, y = get_mouse_location()
+    with open(coordinate_file, 'a') as file:
+        file.write(f"{x}, {y}\n")

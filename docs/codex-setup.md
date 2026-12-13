@@ -19,7 +19,11 @@ https://chatgpt.com/download/
 
 4. we need to copy [hook.json](../codex/hooks.json) and move it to correct directory
 
-   - do this by running [`python3 -m codex.hooks`](../codex/hooks.py)
+   - do this by running 
+   ```sh
+   cd ~/Prompt-Automation
+   python3 -m codex.hooks
+   ```
    - you must replace YOUR-NAME with your correct directory name
    - and go to your `chatgpt desktop application -> profile -> settings -> hooks -> accept the hooks config`
 
@@ -33,8 +37,14 @@ https://chatgpt.com/download/
    - head over to [`config.py`](../config.py)
    - and replace this `/Users/your_name/your-project-directory` with your directory of your project
    - fill free to adjust and double check the config is correct
+   
+7. great now run coordinates.py to create your custom automated flow.  People have different screen sizes or may want to change there window screen size. So this is a better solution, it should only take a few minutes.
+```sh
+cd ~/Prompt-Automation
+python3 coordinates.py
+```
 
-7. now to take it for test drive you must give codex cli a prompt first once your done and make sure the flow works perfectly.
+8. now to take it for test drive you must give codex cli a prompt first once your done and make sure the flow works perfectly.
 
     - you can even just say hi just to test it
     - note: codex will need full access if you intend to not monitor it, or give it a list of commands you allow it to execute. it may ask for permission to read the current repo allow it

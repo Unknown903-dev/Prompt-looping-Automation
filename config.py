@@ -4,9 +4,13 @@ codex_prompt = "you are currently in a loop with codex, codex can see your entir
 codex_desktop_response_time = 300
 
 ##########################################
-
 #for codex and claude
+
+#only edit YOUR-NAME only
 project = "/Users/YOUR-NAME/Prompt-Automation"
+
+# rename file only if you plan on switching between codex and claude
+coordinate_file = "coordinates.txt"
 
 ###########################################
 #for claude only
