@@ -20,17 +20,8 @@ x paste the chat to codex
 x Then continue loop we wait for hook to be triggered and it runs the script again
 """
 
-from pathlib import Path
-
-def load_lines(path):
-    """Return {line_number: line_text} for a text file, numbered from 1"""
-    text = Path(path).read_text(encoding="utf-8")
-    return {n: line for n, line in enumerate(text.splitlines(), start=1)}
-
-lines = load_lines("data.txt")
-value = lines.get(3)  # returns None if line 3 doesn't exist
-
-
+#read file for coordinates
+lines = load_lines(coordinate_file)
 
 # check if the user wants to run this file
 with open('run_file.txt', 'r') as file: 
@@ -43,18 +34,18 @@ if run_file.upper() != "TRUE":
 
 
 # click status and usage buttons on ai desktop
-Click(760.078125, 830.86328125)
+Click(split_xy(lines.get(1), 'x'), split_xy(lines.get(1), 'y'))
 time.sleep(2)
-Click(852.55078125, 829.8515625)
+Click(split_xy(lines.get(2), 'x'), split_xy(lines.get(2), 'y'))
 time.sleep(2)
 
 # copy and past the percentage of the 5 hour limit 
-Click(1394.18359375, 580.57421875, clicks=2)
+Click(split_xy(lines.get(3), 'x'), split_xy(lines.get(3), 'y'), clicks=2)
 time.sleep(1)
 copy()
 
 #terminal coordinates
-Click(510.55078125, 608.7265625)
+Click(split_xy(lines.get(4), 'x'), split_xy(lines.get(4), 'y'))
 
 # echo "whatever limit_number" > limit.txt
 type_text('echo "')
@@ -82,14 +73,14 @@ else:
     git_diff(project)
 
 # copy prompt from codex cli
-Click(618.6953125, 789.05078125)
+Click(split_xy(lines.get(5), 'x'), split_xy(lines.get(5), 'y'))
 type_text("/copy")
 press_key(ENTER)
 time.sleep(1)
 press_key(ENTER)
 
 # click home chatgpt desktop
-Click(759.4296875, 98.36328125)
+Click(split_xy(lines.get(6), 'x'), split_xy(lines.get(6), 'y'))
 
 # check if project folders is collapsed
 with open('collapse_project.txt', 'r') as file: 
@@ -98,32 +89,32 @@ with open('collapse_project.txt', 'r') as file:
     collapse = current_string
 
 if collapse == False:
-    click(474.59375, 546.16796875)
+    click(split_xy(lines.get(7), 'x'), split_xy(lines.get(7), 'y'))
     type_text('echo "True" > collapse_project.txt')
     # collapse projects if any created
-    Click(868.05859375, 214.7578125)
+    Click(split_xy(lines.get(8), 'x'), split_xy(lines.get(8), 'y'))
 
 
 #click recent chat
 time.sleep(2)
-Click(845.61328125, 289.984375)
+Click(split_xy(lines.get(9), 'x'), split_xy(lines.get(9), 'y'))
 time.sleep(2)
 
 #click add file on chatgpt desktop application
-Click(1062.4453125, 859.546875)
+Click(split_xy(lines.get(10), 'x'), split_xy(lines.get(10), 'y'))
 time.sleep(1)
-Click(1133.38671875, 504.49609375)
+Click(split_xy(lines.get(11), 'x'), split_xy(lines.get(11), 'y'))
 time.sleep(2)
 
 # click desktop folder and click 0-task-instance-review.patch
-Click(674.53515625, 408.0859375)
+Click(split_xy(lines.get(12), 'x'), split_xy(lines.get(12), 'y'))
 time.sleep(2)
-Click(897.9609375, 320.39453125)
+Click(split_xy(lines.get(13), 'x'), split_xy(lines.get(13), 'y'))
 time.sleep(2)
 press_key(ENTER)
 
 #click chatgpt text input box paste codex response and write a prompt
-Click(1177.9921875, 852.3359375)
+Click(split_xy(lines.get(14), 'x'), split_xy(lines.get(14), 'y'))
 time.sleep(1)
 type_text(codex_prompt)
 paste()
@@ -135,15 +126,15 @@ press_key(ENTER)
 time.sleep(codex_desktop_response_time)
 
 #go to chatgpt desktop and scroll all the way down
-Click(1193.484375, 889.94921875)
+Click(split_xy(lines.get(15), 'x'), split_xy(lines.get(15), 'y'))
 scroll_down(times=200)
 
 #copy chatgpt desktop response
-Click(1051.4921875, 716.6953125)
+Click(split_xy(lines.get(16), 'x'), split_xy(lines.get(16), 'y'))
 
 #go back to codex and paste response
 time.sleep(1)
-Click(640.265625, 739.7265625)
+Click(split_xy(lines.get(17), 'x'), split_xy(lines.get(17), 'y'))
 paste()
 time.sleep(1)
 press_key(ENTER)

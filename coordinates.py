@@ -4,8 +4,16 @@ import time
 from shared.keyboard_movement import *
 from shared.commands import *
 from config import *
+from pathlib import Path
+
+def load_lines(path):
+    """Return {line_number: line_text} for a text file, numbered from 1"""
+    text = Path(path).read_text(encoding="utf-8")
+    return {n: line for n, line in enumerate(text.splitlines(), start=1)
+
 
 def user_input(response):
+    """save coordinates in a file and display instructions to user"""
     os.system('clear')
     while True:
         print("\n\ntype q to quit or s to save coordinates")
@@ -16,10 +24,21 @@ def user_input(response):
         elif user.lower() == "q":
             print("you have exited")
             exit()
+#x, y
+def split_xy(line, coordinate):
+    """Split the coordinate into (x, y) floats."""
+    x, y = line.split(",")
+    
+    if coordinate == 'x':
+        return float(x.strip())
+    else:
+        return float(y.strip())
 
 
+lines = load_lines(coordinate_file)
 
 while True:
+    os.system('clear')
     user = input("\n\nwhat ai are you using codex or claude\n\n")
 
     print("great we need to save your coordinates so lets get started")
@@ -41,7 +60,8 @@ while True:
         user_input("\n\nhover over the ai desktop chat input box\n\n")
         user_input("\n\nhover over the ai's response, above the input box\n\n")
         user_input("\n\nhover over the third terminal\n\n")
-
+        
+        os.system('clear')
         print("\n\n\ngreat your setup is complete you can now run codex-run.py\n\n")
         break
     elif user.lower() == "claude":
