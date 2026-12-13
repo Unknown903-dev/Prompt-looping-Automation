@@ -23,6 +23,7 @@ x Then continue loop we wait for hook to be triggered and it runs the script aga
 #read file for coordinates
 lines = load_lines(coordinate_file)
 
+
 # check if the user wants to run this file
 with open('run_file.txt', 'r') as file: 
     for line in file:
@@ -91,6 +92,7 @@ with open('collapse_project.txt', 'r') as file:
 if collapse == False:
     click(split_xy(lines.get(7), 'x'), split_xy(lines.get(7), 'y'))
     type_text('echo "True" > collapse_project.txt')
+    press_key(ENTER)
     # collapse projects if any created
     Click(split_xy(lines.get(8), 'x'), split_xy(lines.get(8), 'y'))
 
