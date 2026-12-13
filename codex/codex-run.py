@@ -20,6 +20,18 @@ x paste the chat to codex
 x Then continue loop we wait for hook to be triggered and it runs the script again
 """
 
+from pathlib import Path
+
+def load_lines(path):
+    """Return {line_number: line_text} for a text file, numbered from 1"""
+    text = Path(path).read_text(encoding="utf-8")
+    return {n: line for n, line in enumerate(text.splitlines(), start=1)}
+
+lines = load_lines("data.txt")
+value = lines.get(3)  # returns None if line 3 doesn't exist
+
+
+
 # check if the user wants to run this file
 with open('run_file.txt', 'r') as file: 
     for line in file:

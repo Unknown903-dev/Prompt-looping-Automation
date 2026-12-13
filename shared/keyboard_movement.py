@@ -148,4 +148,9 @@ def scroll_down(times=50, pixels=-200, delay=0.02):
         cg.CGEventPost(kCGHIDEventTap, event)
         cg.CFRelease(event)
         time.sleep(delay)
-    
+
+# put locations in a file
+def save_coordinates(location):
+    x, y = get_mouse_location()
+    with open('coordinates.txt', 'a') as file:
+    file.write(f"{x}, {y}\n")
