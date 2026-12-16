@@ -125,12 +125,24 @@
       "uniqueCloners": 19,
       "uniqueVisitors": 1,
       "views": 6
+    },
+    "2026-12-14": {
+      "clones": 36,
+      "uniqueCloners": 19,
+      "uniqueVisitors": 0,
+      "views": 0
+    },
+    "2026-12-15": {
+      "clones": 9,
+      "uniqueCloners": 6,
+      "uniqueVisitors": 2,
+      "views": 4
     }
   },
   "totals": {
-    "clones": 524,
-    "uniqueCloners": 270,
-    "uniqueVisitors": 9,
-    "views": 102
+    "clones": 569,
+    "uniqueCloners": 295,
+    "uniqueVisitors": 11,
+    "views": 106
   }
 }
