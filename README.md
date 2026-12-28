@@ -2,7 +2,7 @@
 
 ## Repository Traffic
 
-![Repository Traffic](./docs/traffic.svg?v=f5f8505fc907)
+![Repository Traffic](./docs/traffic.svg?v=f7cd1cf4b489)
 
 ## Setups
 
